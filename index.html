@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Bird Watching</title>
+<meta name="claude:search" content="Eine Geschenkseite zum Durchscrollen für einen gemeinsamen Plane-Spotting-Tag am Flughafen München. Aufgebaut wie ein Vogelbestimmungsbuch: Großflugzeuge als Arten, ein Wintertag am Hügel, der beim Scrollen abläuft, und am Ende eine Bordkarte als Gutschein. Himmelblau, Papierweiß und Flughafengelb mit sehr großer Schrift.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ein Tag. Zwei Brüder. Sehr große Vögel.">
+<meta property="og:title" content="Bird Watching">
+<meta property="og:description" content="Ein Tag. Zwei Brüder. Sehr große Vögel.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--sky:#8fcbf0;--ink:#13212e;--paper:#f6f4ec;--sign:#ffd000;--red:#e2442b;--line:rgba(19,33,46,.25);
+--sans:"Space Grotesk",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+svg{display:block}
+.pad{padding-inline:max(5vw,18px)}
+.big{font-weight:700;font-size:clamp(3.3rem,14.5vw,12rem);line-height:.86;letter-spacing:-.045em;text-transform:uppercase}
+.mid{font-weight:700;font-size:clamp(2.7rem,9vw,7rem);line-height:.9;letter-spacing:-.04em;text-transform:uppercase}
+.say{font-weight:500;font-size:clamp(1.5rem,3.6vw,2.7rem);line-height:1.18;letter-spacing:-.02em;max-width:22em}
+.m{font:500 13px/1.45 var(--mono)}
+#bar{position:fixed;inset:0 0 auto;height:4px;background:var(--red);transform-origin:0 0;transform:scaleX(0);z-index:9}
+
+/* Auftakt */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:linear-gradient(#5fb0e6,#bfe3f5)}
+.hero .top{position:absolute;inset:22px 0 auto;display:flex;justify-content:space-between;gap:20px;z-index:2}
+.hero h1{position:absolute;left:0;top:clamp(62px,10vh,110px)}
+.hero .foot{position:absolute;inset:auto 0 28px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:end;z-index:2}
+.hero .foot .say{font-size:clamp(1.25rem,2.6vw,2rem)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* Bestimmungsbuch */
+.guide{background:var(--paper);padding-block:clamp(80px,12vw,170px)}
+.intro{display:grid;gap:28px;margin-bottom:clamp(60px,9vw,130px)}
+.bird{border-top:2px solid var(--ink);padding:18px 0 clamp(46px,6vw,84px)}
+.bird header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px}
+.bird h3{font-size:clamp(2rem,5.4vw,4rem);line-height:1;letter-spacing:-.035em}
+.bird .fig{margin:clamp(18px,3vw,36px) 0 22px}
+.bird .fig svg{width:100%;height:auto;overflow:visible}
+.bird .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:14px 40px;align-items:start}
+.bird .row p:first-child{max-width:34em}
+.spot{font:500 15px/1 var(--mono);color:var(--ink);background:none;border:2px solid var(--ink);border-radius:4px;min-height:48px;padding:0 18px;cursor:pointer;white-space:nowrap}
+.live{display:inline-block;margin-top:12px;padding:12px 0;color:inherit;font-size:15px;text-decoration-thickness:2px;text-underline-offset:5px}
+.spot:hover{background:rgba(19,33,46,.07)}
+.spot[aria-pressed=true]{background:var(--sign)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.log{border-top:2px solid var(--ink);padding-top:18px}
+
+/* Der Tag */
+.day{height:760vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#cfe6f2}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;inset:26px 0 auto;z-index:2}
+#clock{font-weight:700;font-size:clamp(4.6rem,17vw,13rem);line-height:.84;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.hud{transition:color .25s}.hud.dark{color:var(--paper)}
+#cap{margin-top:16px;font-size:clamp(1.25rem,2.8vw,2.1rem);min-height:3.6em;max-width:21em}
+
+/* Japan */
+.board{background:var(--ink);color:var(--paper);padding-block:clamp(90px,13vw,180px)}
+.flaps{margin:clamp(34px,5vw,64px) 0;display:grid;gap:clamp(6px,1vw,12px)}
+.flaps div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(2px,.5vw,6px)}
+.flaps i{font:700 clamp(1.05rem,5.3vw,4.4rem)/1 var(--sans);aspect-ratio:3/4;display:grid;place-items:center;background:linear-gradient(#26394a 49%,#0b141c 49% 51%,#203140 51%);border-radius:3px}
+.flaps .y{color:var(--sign)}
+
+/* Bordkarte */
+.gift{background:var(--sign);padding-block:clamp(80px,12vw,160px)}
+.pass{margin-top:clamp(36px,5vw,64px);background:var(--paper);border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,27%);position:relative;box-shadow:0 26px 0 -14px rgba(19,33,46,.16)}
+.pass>div{padding:clamp(22px,3.6vw,46px)}
+.pass .stub{border-left:3px dashed var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.pass .stub::before,.pass .stub::after{content:"";position:absolute;width:30px;height:30px;border-radius:50%;background:var(--sign);right:calc(max(27%,210px) - 16px)}
+.pass .stub::before{top:-15px}.pass .stub::after{bottom:-15px}
+.route{display:flex;align-items:center;gap:clamp(12px,2vw,28px);font-weight:700;font-size:clamp(2.6rem,8.6vw,6.4rem);line-height:1;letter-spacing:-.045em;margin:20px 0 6px}
+.route svg{flex:1;height:auto}
+.pass dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px;margin:30px 0}
+.pass dt{font:500 13px/1.4 var(--mono)}
+.pass dd{font-weight:700;font-size:clamp(1.1rem,1.9vw,1.45rem);line-height:1.2;letter-spacing:-.015em}
+.extra{margin-top:14px;background:var(--ink);color:var(--paper);border-radius:14px;padding:clamp(22px,3.6vw,46px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px clamp(24px,4vw,60px);align-items:end}
+.extra h3{font-size:clamp(1.8rem,3.6vw,3rem);line-height:1;letter-spacing:-.035em;margin:14px 0 16px}
+.extra svg>g:first-child>circle{fill:#8fa2b0}
+.extra svg{width:100%;height:auto;overflow:visible}
+.onme{font-weight:700;font-size:clamp(3rem,6.6vw,5.4rem);line-height:.86;letter-spacing:-.05em}
+.code{height:64px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 14px,transparent 14px 17px)}
+.small{margin-top:30px;max-width:46em;font-size:15px}
+
+.end{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:60px;padding-block:clamp(70px,9vw,120px) 34px;background:linear-gradient(#5fb0e6,#bfe3f5);position:relative;overflow:hidden}
+.end svg{position:absolute;right:6vw;top:16%;width:min(34vw,420px);height:auto}
+.end>*{position:relative}
+@media(max-width:700px){
+ .extra{grid-template-columns:minmax(0,1fr)}
+ .end svg{width:84vw;right:-6vw;top:19%}
+ .bird .row{grid-template-columns:minmax(0,1fr)}
+ .spot{justify-self:start}
+ .pass{grid-template-columns:minmax(0,1fr)}
+ .pass dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pass .stub{border-left:0;border-top:3px dashed var(--line)}
+ .pass .stub::before,.pass .stub::after{top:auto;bottom:auto;right:auto;margin-top:-15px;transform:translateY(calc(-1*clamp(22px,3.6vw,46px)))}
+ .pass .stub::before{left:-15px}.pass .stub::after{right:-15px}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<main>
+<section class="hero">
+  <svg id="heroSvg" aria-hidden="true"></svg>
+  <div class="top pad m"><span>Feldführer für Moritz</span><span>Flughafen München</span></div>
+  <h1 class="big pad">Bird<br>watching.</h1>
+  <div class="foot pad"><p class="say">Ein Tag. Zwei Brüder.<br>Vögel mit bis zu 575 Tonnen.</p><p class="m">Weiter nach unten</p></div>
+</section>
+
+<section class="guide pad">
+  <div class="intro">
+    <h2 class="mid">Die Arten.</h2>
+    <p class="say">Andere Leute stehen um fünf Uhr früh im Schilf und warten auf ein Rotkehlchen. Wir stehen auf einem Hügel, haben Jause dabei und warten auf vier Triebwerke.</p>
+    <p class="m">Alle Vögel im gleichen Maßstab gezeichnet. Gesichtete Exemplare bitte abhaken.</p>
+  </div>
+  <div id="birds"></div>
+  <p class="log say" id="log" aria-live="polite">0 von 6 gesichtet. Das ändern wir.</p>
+</section>
+
+<section class="day" id="day" aria-label="Der Tag am Besucherhügel">
+  <div class="stage">
+    <svg id="scene" aria-hidden="true"></svg>
+    <div class="hud pad" id="hud"><div id="clock">12:00</div><p id="cap" class="say">Hügel bezogen. Hauben auf, Tee raus.</p></div>
+  </div>
+</section>
+
+<section class="board pad">
+  <h2 class="say">Und wenn wir schon dort stehen, schauen wir uns gleich an, welcher Vogel uns einmal nach Japan bringt.</h2>
+  <div class="flaps" id="flaps" role="img" aria-label="Anzeigetafel: Tokio Haneda, Vogel noch offen, Abflug irgendwann"></div>
+  <p class="say">Zugvögel fliegen schließlich auch nicht ohne Besichtigung los.</p>
+</section>
+
+<section class="gift pad">
+  <h2 class="mid">Dein Platz<br>am Zaun.</h2>
+  <div class="pass">
+    <div>
+      <p class="m">Bordkarte ohne Bord. Einsteigen darfst du diesmal nicht.</p>
+      <div class="route"><span>WIR</span><svg viewBox="0 0 200 40" aria-hidden="true"><path d="M0 32Q100-14 200 32" fill="none" stroke="#13212e" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg><span>MUC</span></div>
+      <dl>
+        <div><dt>Passagier</dt><dd>Moritz</dd></div>
+        <div><dt>Datum</dt><dd>Sa, 20. Februar 2027</dd></div>
+        <div><dt>Am Hügel</dt><dd>12:00 bis 17:30</dd></div>
+        <div><dt>Gate</dt><dd>Besucherhügel</dd></div>
+        <div><dt>Sitzplatz</dt><dd>Schnee, Fenster</dd></div>
+        <div><dt>Handgepäck</dt><dd>Kamera, Ausweis</dd></div>
+      </dl>
+      <p>Fahrt, Eintritt und Verpflegung gehen auf mich. Du bringst nur gute Augen mit.</p>
+    </div>
+    <div class="stub"><p class="onme">On<br>me.</p><div><p class="m" style="margin-bottom:12px">Ausgestellt von<br>deinem Bruder Fabian</p><div class="code" aria-hidden="true"></div></div></div>
+  </div>
+  <div class="extra">
+    <div><p class="m">Zusatzabschnitt für Moritz</p><h3>Gilt auch für eine Fahrt durchs Nest.</h3>
+    <p>Rund 50 Minuten im Bus übers Vorfeld, ganz nah an den großen Vögeln vorbei. Füttern verboten. Ausweis mitnehmen, die schauen genau.</p></div>
+    <svg id="nest" viewBox="0 -16 92 21" role="img" aria-label="Ein kleiner Bus neben einem riesigen A380"></svg>
+  </div>
+  <p class="small">Der 20. Februar ist mein Vorschlag, weil da laut Plan drei A380 zwischen Mittag und Sonnenuntergang passen, zwei davon im Abstand von 15 Minuten. Wer dann noch nicht erfroren ist, bleibt für den Nachtflug um 22:15. Flugzeiten nach Plan, Stand Dezember 2026. Die Bustour buche ich, sobald es Termine für den Tag gibt. Kurz vorher schauen wir nach, was wirklich fliegt, und bei Nebel verschieben wir in den Mai.</p>
+</section>
+
+<section class="end pad">
+  <svg id="endSvg" viewBox="0 0 80 34" aria-hidden="true"></svg>
+  <p class="say">Frohe Weihnachten, Moritz.</p>
+  <h2 class="big">Augen<br>nach<br>oben.</h2>
+  <p class="say">Fortsetzung folgt: Frankfurt.<br>Die Jagd nach der 747.</p>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i), mix=(a,b,t)=>a+(b-a)*t, cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ez=t=>t*t*(3-2*t);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Seitenansicht in Metern. Nase rechts, Bauch auf y=0, oben ist negativ. */
+let uid=0;
+function plane(o,gear){
+  const {L,H,T,hump,deck,quad,tail,mask}=o,skin=o.skin||'#fff',wc=o.wc||'#13212e', id='p'+(uid++), R=hump?H*.8:H, f=n=>n.toFixed(2);
+  const roof=hump
+   ?`C${f(L-1)} ${f(-H*.62)} ${f(L-3)} ${f(-H*.98)} ${f(L-7.5)} ${f(-H)}L${f(L-20)} ${f(-H)}C${f(L-26)} ${f(-H)} ${f(L-28)} ${f(-R)} ${f(L-34)} ${f(-R)}`
+   :`C${f(L-1)} ${f(-H*.66)} ${f(L-3.6)} ${f(-H)} ${f(L-10)} ${f(-H)}`;
+  const body=`M${f(L)} ${f(-H*.36)}${roof}L${f(L*.2)} ${f(-R)}C${f(L*.12)} ${f(-R)} ${f(L*.05)} ${f(-R*.95)} 0 ${f(-R*.86)}L.2 ${f(-R*.72)}C${f(L*.1)} ${f(-R*.5)} ${f(L*.2)} 0 ${f(L*.34)} 0L${f(L-9)} 0C${f(L-4)} 0 ${f(L-.6)} ${f(-H*.16)} ${f(L)} ${f(-H*.36)}Z`;
+  const win=(y,a,b)=>`<path d="M${f(a)} ${f(y)}H${f(b)}" stroke="${wc}" stroke-width=".55" stroke-dasharray=".42 .62"/>`;
+  const eng=(x,y,l,h)=>`<g transform="translate(${f(x)} ${f(y)})"><path d="M0 ${f(h*.22)}L${f(l*.3)} 0H${f(l*.92)}Q${f(l*1.04)} ${f(h/2)} ${f(l*.92)} ${f(h)}H${f(l*.3)}L0 ${f(h*.78)}Z" fill="#dfe6ea"/><path d="M0 ${f(h*.55)}H${f(l)}Q${f(l)} ${f(h*.8)} ${f(l*.92)} ${f(h)}H${f(l*.3)}L0 ${f(h*.78)}Z" fill="#a9b8c2"/><path d="M${f(l*.86)} 0Q${f(l*1.06)} ${f(h/2)} ${f(l*.86)} ${f(h)}" fill="none" stroke="#13212e" stroke-width=".5"/></g>`;
+  const wheels=gear?(quad?[[L*.88,.75],[L*.445,.95],[L*.475,.95],[L*.505,.95]]:[[L*.88,.75],[L*.41,.95],[L*.445,.95],[L*.48,.95]]).map(([x,r])=>`<path d="M${f(x)} -.5V3" stroke="#5b6b77" stroke-width=".6"/><circle cx="${f(x)}" cy="3.4" r="${r}" fill="#13212e"/>`).join(''):'';
+  return `<g><defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs>${wheels}
+  <path d="M${f(L*.215)} ${f(-R+.2)}C${f(L*.18)} ${f(-R*1.15)} ${f(L*.13)} ${f(-T*.75)} ${f(L*.085)} ${f(-T)}H${f(L*.025)}L${f(L*.045)} ${f(-R*.9)}Z" fill="${tail}"/>
+  <path d="M${f(L*.07)} ${f(-T*.7)}L${f(L*.06)} ${f(-R)}" stroke="#13212e" stroke-opacity=".3" stroke-width=".25"/>
+  <path d="${body}" fill="${skin}"/>
+  <g clip-path="url(#${id})"><rect x="0" y="${f(-H*.3)}" width="${L}" height="${H}" fill="${o.skin?'#174a8c':'#cbd8e0'}"/><rect x="0" y="${f(-H*.12)}" width="${L}" height="${H}" fill="${o.skin?'#103a70':'#a9bac6'}"/>${o.skin?`<g fill="#fff"><path d="M${f(L*.8)} ${f(-H*.5)}Q${f(L*.68)} ${f(-H*.62)} ${f(L*.56)} ${f(-H*.3)}Q${f(L*.44)} ${f(-H*.5)} ${f(L*.22)} ${f(-H*1.02)}H${f(L*.32)}Q${f(L*.48)} ${f(-H*.72)} ${f(L*.6)} ${f(-H*.66)}Q${f(L*.72)} ${f(-H*.78)} ${f(L*.8)} ${f(-H*.5)}Z"/><path d="M${f(L*.36)} ${f(-H*1.02)}Q${f(L*.5)} ${f(-H*.84)} ${f(L*.62)} ${f(-H*.78)}L${f(L*.5)} ${f(-H*1.02)}Z"/></g>`:''}
+  ${mask?`<path d="M${f(L-1.6)} ${f(-H*.66)}L${f(L-2.7)} ${f(-H*.9)}L${f(L-6)} ${f(-H*.88)}L${f(L-5.4)} ${f(-H*.64)}Z" fill="#13212e"/>`
+  :hump?`<path d="M${f(L-3)} ${f(-H*.83)}L${f(L-4)} ${f(-H*.94)}H${f(L-6.6)}V${f(-H*.83)}Z" fill="#13212e"/>`
+  :deck?`<path d="M${f(L-1.9)} ${f(-H*.56)}L${f(L-2.9)} ${f(-H*.69)}H${f(L-5.6)}V${f(-H*.56)}Z" fill="#13212e"/>`
+  :`<path d="M${f(L-2)} ${f(-H*.68)}L${f(L-3)} ${f(-H*.86)}H${f(L-5.6)}V${f(-H*.68)}Z" fill="#13212e"/>`}</g>
+  ${deck?win(-H*.76,L*.2,L-9)+win(-H*.45,L*.18,L-8):hump?win(-H*.86,L-25,L-8)+win(-H*.5,L*.18,L-6):win(-H*.58,L*.18,L-9)}
+  <path d="M${f(L*.13)} ${f(-R*.72)}L${f(L*.02)} ${f(-R*1.02)}H${f(-L*.012)}L${f(L*.055)} ${f(-R*.66)}Z" fill="#8fa2b0"/>
+  ${quad?eng(L*.345,-H*.17,L*.078,H*.38):''}
+  ${eng(L*(quad?.52:.5),H*.02,L*(quad?.082:.098),H*(quad?.4:.62))}
+  <path d="M${f(L*.63)} ${f(-H*.13)}L${f(L*.35)} ${f(-H*.46)}${o.tip?`L${f(L*.325)} ${f(-H*.8)}L${f(L*.318)} ${f(-H*.44)}`:`H${f(L*.315)}`}L${f(L*.4)} ${f(-H*.03)}Q${f(L*.52)} ${f(H*.05)} ${f(L*.63)} ${f(-H*.13)}Z" fill="#7d92a2"/>
+  <path d="M${f(L*.63)} ${f(-H*.13)}L${f(L*.35)} ${f(-H*.46)}" stroke="#e9f0f4" stroke-width=".45"/></g>`;
+}
+const B={
+ a380:{L:72.7,H:8.6,T:20.6,deck:1,quad:1,tail:'#1d4e89'},
+ ek:{L:72.7,H:8.6,T:20.6,deck:1,quad:1,tail:'#e2442b'},
+ b747:{L:76.3,H:8.4,T:16.6,hump:1,quad:1,tail:'#ffd000'},
+ b777:{L:73.9,H:6.3,T:15.6,tail:'#7a2f4b'},
+ a350:{L:66.8,H:6.1,T:14.4,mask:1,tip:1,tail:'#1d4e89'},
+ a35k:{L:73.8,H:6.1,T:14.4,mask:1,tip:1,tail:'#1f5fae',skin:'#1f5fae',wc:'#dff0f8'},
+ b35n:{L:73.8,H:6.1,T:14.4,mask:1,tip:1,tail:'#2a70c4',skin:'#2a70c4',wc:'#ffd000'},
+ b787:{L:62.8,H:5.9,T:14.3,tip:1,tail:'#2f8fd0'}};
+
+const birds=[
+ {k:'a380',n:'Airbus A380',c:'Fix eingeplant',t:'Der Größte im Revier. Zwei Stockwerke von der Nase bis zum Heck. Fliegt so gemächlich an, dass man jedes Mal denkt, er bleibt gleich stehen.',s:'72,7 m lang, 79,8 m Spannweite, 575 t'},
+ {k:'b747',n:'Boeing 747-8',c:'Der Jackpot',t:'Erkennbar am Buckel. Und ja, sie ist länger als der A380. In München nur noch seltener Gast, meist mit Fracht oder als Sonderflug. Wenn sie kommt, wird gejubelt.',s:'76,3 m lang, 68,4 m Spannweite, 448 t'},
+ {k:'b777',n:'Boeing 777-300ER',c:'Mit etwas Glück',t:'Nur zwei Triebwerke, dafür welche mit 3,25 Meter Fan-Durchmesser. Man hört sie, bevor man sie sieht.',s:'73,9 m lang, 64,8 m Spannweite, 351 t'},
+ {k:'a350',n:'Airbus A350-900',c:'In München heimisch',t:'Trägt eine schwarze Brille um die Cockpitfenster und biegt die Flügelspitzen nach oben. Sehr elegant, sehr leise. Zieht bis nach Tokio.',s:'66,8 m lang, 64,8 m Spannweite, 283 t'},
+ {k:'b787',n:'Boeing 787-9',c:'Gute Chancen',t:'Der Dreamliner. Im Flug biegen sich die Flügel so weit hoch, dass er wirklich nach Vogel aussieht. Ebenfalls langstreckentauglich, nur so als Hinweis.',s:'62,8 m lang, 60,1 m Spannweite, 254 t'},
+ {k:'a35k',n:'Der Blaue',c:'Nur ein Exemplar bekannt',t:'Ein Airbus A350-1000 im Festkleid zum 100. Geburtstag der Lufthansa: ganz in Blau, mit riesigem weißem Kranich. Heißt „Deutschland“, trägt das Kennzeichen D‑AIFA und nistet in München. Sein erster Linienflug ging nach Tokio. Das merken wir uns.',s:'73,8 m lang, 64,8 m Spannweite',l:'https://www.flightradar24.com/data/aircraft/d-aifa'}];
+$('birds').innerHTML=birds.map(b=>`<article class="bird"><header><h3>${b.n}</h3><p class="m">${b.c}</p></header>
+ <div class="fig"><svg viewBox="-1 ${-(B[b.k].T+1)} 79 ${B[b.k].T+6}" role="img" aria-label="Seitenansicht ${b.n}">${plane(B[b.k],1)}<path d="M-1 4.6H78" stroke="#13212e" stroke-width=".3"/></svg></div>
+ <div class="row"><p>${b.t}</p><p class="m">${b.s}${b.l?`<br><a class="live" href="${b.l}" target="_blank" rel="noopener">Wo ist er gerade?</a>`:''}</p><button class="spot" id="s-${b.k}" aria-pressed="false">Noch nicht gesehen</button></div></article>`).join('');
+let seen={};try{seen=JSON.parse(localStorage.getItem('birds')||'{}')||{}}catch(e){}
+function log(){let n=0;for(const b of birds){const e=$('s-'+b.k),v=!!seen[b.k];n+=v;e.setAttribute('aria-pressed',v);e.textContent=v?'Gesichtet':'Noch nicht gesehen'}
+ $('log').textContent=n===0?'0 von 6 gesichtet. Das ändern wir.':n===6?'6 von 6. Auch die 747. Wir sind Legenden.':`${n} von 6 gesichtet. ${seen.b747?'Und die 747 ist dabei!':'Wir bleiben noch.'}`}
+for(const b of birds)$('s-'+b.k).onclick=()=>{seen[b.k]=!seen[b.k];try{localStorage.setItem('birds',JSON.stringify(seen))}catch(e){}log()};
+log();
+
+const cloud=(x,y,s,o=1)=>`<path transform="translate(${x} ${y}) scale(${s})" opacity="${o}" d="M0 0C-26 0-30-26-6-28C-4-52 34-58 44-36C60-50 88-40 84-20C108-22 112 0 92 0Z" fill="#fff"/>`;
+/* Auftakt */
+function hero(){const s=$('heroSvg'),W=s.clientWidth,H=s.clientHeight,k=Math.max(W*.98,H*.72)/72.7,m=W<700;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ s.innerHTML=`${cloud(W*.62,H*.3,W/900+.4,.55)}${cloud(-30,H*.62,W/700+.5,.6)}<g id="hp"><g transform="translate(${m?-W*.5:W*.1} ${H*(m?.74:.93)}) rotate(-9) scale(${m?k*.95:k*.9})">${plane(B.ek)}</g></g>${cloud(W*.5,H*1.03,W/420+.8,.95)}${cloud(-W*.1,H*1.06,W/380+.8)}`}
+$('endSvg').innerHTML=`<g transform="translate(2 28) rotate(-10)">${plane(B.b787)}</g>`;
+
+$('nest').setAttribute('viewBox','0 -22 92 28');
+$('nest').innerHTML=`${plane(B.ek,1)}<path d="M0 4.6H92" stroke="#f6f4ec" stroke-width=".3"/><g transform="translate(78 .9)"><rect width="12" height="3" rx=".6" fill="#ffd000"/><path d="M.8 1.1H11.2" stroke="#13212e" stroke-width="1" stroke-dasharray="1.6 .35"/><circle cx="2.6" cy="3.1" r=".6" fill="#8fa2b0"/><circle cx="9.4" cy="3.1" r=".6" fill="#8fa2b0"/></g>`;
+
+/* Der Tag */
+let W=0,H=0,g={};
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)), col=(a,b,t)=>{a=hex(a);b=hex(b);return`rgb(${a.map((v,i)=>Math.round(mix(v,b[i],t)))})`};
+const steps=[ // Zeitfenster im Scrollweg
+ {a:0,z:.08,t0:720,t1:735,c:'Hügel bezogen. Hauben auf, Tee raus.'},
+ {a:.08,z:.26,t0:735,t1:760,hit:750,k:'ek',land:1,c:'A380 aus Dubai im Anflug. Ab jetzt redet keiner mehr.'},
+ {a:.26,z:.43,t0:760,t1:960,k:'b747',land:1,c:'Zwischendurch aufwärmen. Außer es taucht wirklich eine 747 auf.'},
+ {a:.43,z:.61,t0:960,t1:990,hit:985,k:'a380',c:'A380 nach Bangkok. Vollgas mit vier Triebwerken.'},
+ {a:.61,z:.79,t0:990,t1:1030,hit:1000,k:'a380',land:1,c:'15 Minuten später landet der nächste, aus Bangkok. Im letzten Licht.'},
+ {a:.79,z:1,t0:1030,t1:1340,hit:1335,k:'b35n',c:'Für alle, die ihre Zehen noch spüren: ein A350-1000 nach Shanghai. Vielleicht der Blaue.'}];
+function person(x,y,s,c,cam){return`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-15 62L-11 28H11L15 62Z" fill="#22303c"/><path d="M-19 34C-21 4-14-6 0-6S21 4 19 34Z" fill="${c}"/><path d="M0-6C14-6 21 4 19 34H6C10 18 8 2 0-6Z" fill="#13212e" opacity=".18"/><circle cy="-17" r="10.5" fill="#e8b48f"/><path d="M-12-18C-13-36 13-36 12-18Z" fill="${cam?'#1d4e89':'#e2442b'}"/><rect x="-13" y="-21" width="26" height="6" rx="3" fill="#f6f4ec"/><circle cy="-34" r="5" fill="#f6f4ec"/><path d="M-12-6H12V1H-12Z" fill="${cam?'#ffd000':'#1d4e89'}"/>${cam?`<path d="M14 8L24-12L12-17" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="-25" width="15" height="11" rx="2" fill="#13212e"/><rect x="20" y="-23" width="17" height="7" rx="2" fill="#13212e"/>`:`<path d="M15 6L33-14" stroke="${c}" stroke-width="8" stroke-linecap="round"/><circle cx="36" cy="-17" r="4" fill="#e8b48f"/>`}</g>`}
+function build(){const s=$('scene');W=s.clientWidth;H=s.clientHeight;s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const gy=H*.8,u=Math.min(1.25,Math.max(.72,W/1000)),fs=H<700?.95:1.2;
+ g={gy,k:(W<700?W*.8:Math.min(W*.46,H*.95))/73};
+ const tx=W*.8;
+ s.innerHTML=`<defs><linearGradient id="sk" x2="0" y2="1"><stop id="s0"/><stop id="s1" offset=".85"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sk)"/>
+ <g id="st" fill="#fff" opacity="0">${Array.from({length:70},(_,i)=>{const x=(i*137.5)%W,y=(i*i*31.7)%(H*.7);return y<H*.45&&x<W*.6||W<700&&y<H*.24?'':`<circle cx="${x}" cy="${y}" r="${i%5?1:1.8}"/>`}).join('')}</g>
+ <circle id="sun" r="${46*u}" fill="#ffd000"/><g id="cl">${cloud(W*.1,H*.56,1.1*u,.75)}${cloud(W*.62,H*.46,1.5*u,.7)}${cloud(W*1.2,H*.54,1.2*u,.7)}</g>
+ <path d="M0 ${gy-26*u}Q${W*.2} ${gy-52*u} ${W*.42} ${gy-30*u}T${W} ${gy-40*u}V${gy}H0Z" id="g1"/>
+ <g id="bl"><path d="M${tx} ${gy}V${gy-150*u}H${tx+15*u}V${gy}Z"/><path d="M${tx-15*u} ${gy-176*u}H${tx+30*u}L${tx+21*u} ${gy-148*u}H${tx-6*u}Z"/><path d="M${tx-19*u} ${gy-184*u}H${tx+34*u}V${gy-176*u}H${tx-19*u}Z"/><path d="M${tx+7*u} ${gy-184*u}V${gy-212*u}" stroke="#4c6b7f" stroke-width="3"/><path d="M${W*.44} ${gy}V${gy-34*u}Q${W*.6} ${gy-62*u} ${tx-26*u} ${gy-34*u}V${gy}Z"/></g>
+ <path d="M${tx-11*u} ${gy-170*u}H${tx+26*u}L${tx+21*u} ${gy-155*u}H${tx-6*u}Z" class="wi" fill="#dff0f8"/>
+ <path d="M${W*.45} ${gy-20*u}H${tx-28*u}" id="wl" stroke="#dff0f8" stroke-width="${8*u}" stroke-dasharray="${16*u} ${5*u}"/>
+ <rect y="${gy}" width="${W}" height="${H-gy}" id="g2"/><rect y="${gy+8}" width="${W}" height="${30*u}" fill="#56626c"/><path d="M0 ${gy+8+15*u}H${W}" stroke="#fff" stroke-width="3" stroke-dasharray="44 34"/>
+ <g id="fly"><ellipse id="shd" rx="1" ry="1" fill="#13212e" opacity=".25"/>${['a380','ek','b747','b35n'].map(k=>`<g id="f-${k}">${plane(B[k])}</g>`).join('')}</g>
+ <path d="M0 ${H}V${gy+H*.1}Q${W*.24} ${gy+H*.03} ${W*.5} ${gy+H*.105}T${W} ${gy+H*.15}V${H}Z" id="g3"/><path d="M0 ${H}V${gy+H*.14}Q${W*.24} ${gy+H*.08} ${W*.5} ${gy+H*.15}T${W} ${gy+H*.19}V${H}Z" id="g4"/>
+ ${person(W*(W<700?.2:.17),gy+H*.015,fs,'#e2442b',1)}${person(W*(W<700?.42:.25),gy+H*.03,fs,'#ffd000')}
+ <g transform="translate(${W*(W<700?.62:.33)} ${gy+H*.13}) scale(${fs})"><path d="M0 0H50L45 30H5Z" fill="#c98a4b"/><path d="M25 0H50L45 30H25Z" fill="#a86f38"/><path d="M8 0Q25-28 42 0" fill="none" stroke="#a86f38" stroke-width="4"/><rect x="60" y="-6" width="14" height="36" rx="4" fill="#1d4e89"/><rect x="61" y="-14" width="12" height="9" rx="2" fill="#dfe6ea"/></g>`}
+let last='';
+function tick(){
+ const d=document.documentElement,y=scrollY;$('bar').style.transform=`scaleX(${cl(y/(d.scrollHeight-innerHeight))})`;
+ const hp=$('hp');if(hp&&y<innerHeight*1.2&&!calm)hp.setAttribute('transform',`translate(${y*.55} ${-y*.3})`);
+ const r=$('day').getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
+ const p=cl(-r.top/(r.height-innerHeight)),s=steps.find(q=>p<=q.z)||steps[4],q=(p-s.a)/(s.z-s.a);
+ // Die Uhr steht zur Aufsetz- bzw. Abhebezeit genau dann, wenn das Flugzeug den Boden berührt oder verlässt.
+ const mm=Math.round(s.hit?(q<.5?mix(s.t0,s.hit,q*2):mix(s.hit,s.t1,q*2-1)):mix(s.t0,s.t1,q));
+ $('clock').textContent=String(Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0');
+ if(last!==s.c){last=s.c;$('cap').textContent=s.c}
+ // Licht nach Uhrzeit: Sonnenuntergang gegen 17:40, danach Nacht.
+ const e=ez(cl((mm-900)/130)),n=ez(cl((mm-1045)/70)),tri=(a,b,c)=>n?col(b,c,n):col(a,b,e);
+ $('s0').setAttribute('stop-color',tri('#6fb6e6','#7f9fcd','#0a1524'));$('s1').setAttribute('stop-color',tri('#dceef6','#ffb573','#24405f'));
+ for(const [i,c] of [['g1',['#b9ccd6','#a992a8','#16283b']],['g2',['#f1f5f7','#f7d9c6','#2f4a66']],['g3',['#dde8ee','#e3bfb8','#27405a']],['g4',['#cbdae3','#cba6aa','#1f3550']],['bl',['#5c7d92','#5b6a85','#12202f']]])$(i).setAttribute('fill',tri(...c));
+ const wi=tri('#dff0f8','#ffe2a0','#ffd000');$('wl').setAttribute('stroke',wi);$('scene').querySelector('.wi').setAttribute('fill',wi);
+ $('st').setAttribute('opacity',n);$('hud').classList.toggle('dark',n>.3);
+ $('sun').setAttribute('cx',mix(W*.6,W*.93,cl((mm-720)/340)));$('sun').setAttribute('cy',mix(H*(W<700?.42:.16),g.gy+H*.03,Math.pow(cl((mm-720)/340),1.8)));
+ $('sun').setAttribute('fill',col('#ffd000','#ff7a3c',e));$('cl').setAttribute('opacity',1-n*.85);
+ $('cl').setAttribute('transform',`translate(${-p*W*.35} 0)`);
+ for(const k of ['a380','ek','b747','b35n'])$('f-'+k).style.display=k===s.k?'':'none';
+ const sh=$('shd');sh.style.display=s.k?'':'none';
+ if(s.k){const k=g.k,len=B[s.k].L*k,x=mix(-len*1.08,W+len*.1,q),floor=g.gy+14-3*k*.6;
+  const h=s.land?ez(cl((.5-q)*2)):ez(cl((q-.5)*2)),yy=floor-h*H*.34,rot=s.land?(q<.5?-3.5*cl((.56-q)*8):0):-11*ez(cl((q-.44)*5));
+  $('f-'+s.k).setAttribute('transform',`translate(${x} ${yy}) rotate(${rot} ${len*.45} 0) scale(${k})`);
+  sh.setAttribute('cx',x+len*.5);sh.setAttribute('cy',g.gy+18);sh.setAttribute('rx',len*.45*(1-h*.4));sh.setAttribute('ry',6*(1-h*.5));sh.setAttribute('opacity',.3*(1-h*.85))}
+}
+/* Anzeigetafel */
+const rows=['TOKIO HANEDA','VOGEL: OFFEN','IRGENDWANN  '];
+$('flaps').innerHTML=rows.map((t,i)=>`<div>${[...t].map(c=>`<i${i===1?' class="y"':''}>${c.trim()}</i>`).join('')}</div>`).join('');
+if(!calm&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
+ const c=[...$('flaps').querySelectorAll('i')],end=c.map(e=>e.textContent),A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';let n=0;
+ const t=setInterval(()=>{n++;c.forEach((e,i)=>{e.textContent=n>6+(i%12)*1.6+Math.floor(i/12)*5?end[i]:A[(n*7+i*5)%26]});if(n>40)clearInterval(t)},55)},{threshold:.5});io.observe($('flaps'))}
+let req=0,lw=0,lh=0;const go=()=>{if(!req)req=requestAnimationFrame(()=>{req=0;tick()})};
+function size(){const w=innerWidth,h=$('scene').clientHeight;if(w===lw&&h===lh)return;lw=w;lh=h;hero();build();go()}
+addEventListener('scroll',go,{passive:true});addEventListener('resize',size);size();
+}
+</script>
+</body>
+</html>
