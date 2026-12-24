@@ -52,7 +52,7 @@ svg{display:block}
 .log{border-top:2px solid var(--ink);padding-top:18px}
 
 /* Der Tag */
-.day{height:760vh;position:relative}
+.day{height:720vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#cfe6f2}
 .stage>svg{position:absolute;inset:0;width:100%;height:100%}
 .hud{position:absolute;inset:26px 0 auto;z-index:2}
@@ -156,10 +156,10 @@ svg{display:block}
   </div>
   <div class="extra">
     <div><p class="m">Zusatzabschnitt für Moritz</p><h3>Gilt auch für eine Fahrt durchs Nest.</h3>
-    <p>Rund 50 Minuten im Bus übers Vorfeld, ganz nah an den großen Vögeln vorbei. Füttern verboten. Ausweis mitnehmen, die schauen genau.</p></div>
+    <p>Rund 50 Minuten im Bus übers Vorfeld, ganz nah an den großen Vögeln vorbei. Mit etwas Glück parkt dort sogar der Blaue. Füttern verboten. Ausweis mitnehmen, die schauen genau.</p></div>
     <svg id="nest" viewBox="0 -16 92 21" role="img" aria-label="Ein kleiner Bus neben einem riesigen A380"></svg>
   </div>
-  <p class="small">Der 20. Februar ist mein Vorschlag, weil da laut Plan drei A380 zwischen Mittag und Sonnenuntergang passen, zwei davon im Abstand von 15 Minuten. Wer dann noch nicht erfroren ist, bleibt für den Nachtflug um 22:15. Flugzeiten nach Plan, Stand Dezember 2026. Die Bustour buche ich, sobald es Termine für den Tag gibt. Kurz vorher schauen wir nach, was wirklich fliegt, und bei Nebel verschieben wir in den Mai.</p>
+  <p class="small">Der 20. Februar ist mein Vorschlag, weil da laut Plan drei A380 zwischen Mittag und Sonnenuntergang passen, zwei davon im Abstand von 15 Minuten. Flugzeiten nach Plan, Stand Dezember 2026. Die Bustour buche ich, sobald es Termine für den Tag gibt. Kurz vorher schauen wir nach, was wirklich fliegt, und bei Nebel verschieben wir in den Mai.</p>
 </section>
 
 <section class="end pad">
@@ -209,7 +209,6 @@ const B={
  b777:{L:73.9,H:6.3,T:15.6,tail:'#7a2f4b'},
  a350:{L:66.8,H:6.1,T:14.4,mask:1,tip:1,tail:'#1d4e89'},
  a35k:{L:73.8,H:6.1,T:14.4,mask:1,tip:1,tail:'#1f5fae',skin:'#1f5fae',wc:'#dff0f8'},
- b35n:{L:73.8,H:6.1,T:14.4,mask:1,tip:1,tail:'#2a70c4',skin:'#2a70c4',wc:'#ffd000'},
  b787:{L:62.8,H:5.9,T:14.3,tip:1,tail:'#2f8fd0'}};
 
 const birds=[
@@ -247,7 +246,7 @@ const steps=[ // Zeitfenster im Scrollweg
  {a:.26,z:.43,t0:760,t1:960,k:'b747',land:1,c:'Zwischendurch aufwärmen. Außer es taucht wirklich eine 747 auf.'},
  {a:.43,z:.61,t0:960,t1:990,hit:985,k:'a380',c:'A380 nach Bangkok. Vollgas mit vier Triebwerken.'},
  {a:.61,z:.79,t0:990,t1:1030,hit:1000,k:'a380',land:1,c:'15 Minuten später landet der nächste, aus Bangkok. Im letzten Licht.'},
- {a:.79,z:1,t0:1030,t1:1340,hit:1335,k:'b35n',c:'Für alle, die ihre Zehen noch spüren: ein A350-1000 nach Shanghai. Vielleicht der Blaue.'}];
+ {a:.79,z:1,t0:1030,t1:1090,c:'Sonne weg, Zehen auch. Ab ins Warme, das Essen geht auf mich.'}];
 function person(x,y,s,c,cam){return`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-15 62L-11 28H11L15 62Z" fill="#22303c"/><path d="M-19 34C-21 4-14-6 0-6S21 4 19 34Z" fill="${c}"/><path d="M0-6C14-6 21 4 19 34H6C10 18 8 2 0-6Z" fill="#13212e" opacity=".18"/><circle cy="-17" r="10.5" fill="#e8b48f"/><path d="M-12-18C-13-36 13-36 12-18Z" fill="${cam?'#1d4e89':'#e2442b'}"/><rect x="-13" y="-21" width="26" height="6" rx="3" fill="#f6f4ec"/><circle cy="-34" r="5" fill="#f6f4ec"/><path d="M-12-6H12V1H-12Z" fill="${cam?'#ffd000':'#1d4e89'}"/>${cam?`<path d="M14 8L24-12L12-17" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="-25" width="15" height="11" rx="2" fill="#13212e"/><rect x="20" y="-23" width="17" height="7" rx="2" fill="#13212e"/>`:`<path d="M15 6L33-14" stroke="${c}" stroke-width="8" stroke-linecap="round"/><circle cx="36" cy="-17" r="4" fill="#e8b48f"/>`}</g>`}
 function build(){const s=$('scene');W=s.clientWidth;H=s.clientHeight;s.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const gy=H*.8,u=Math.min(1.25,Math.max(.72,W/1000)),fs=H<700?.95:1.2;
@@ -261,7 +260,7 @@ function build(){const s=$('scene');W=s.clientWidth;H=s.clientHeight;s.setAttrib
  <path d="M${tx-11*u} ${gy-170*u}H${tx+26*u}L${tx+21*u} ${gy-155*u}H${tx-6*u}Z" class="wi" fill="#dff0f8"/>
  <path d="M${W*.45} ${gy-20*u}H${tx-28*u}" id="wl" stroke="#dff0f8" stroke-width="${8*u}" stroke-dasharray="${16*u} ${5*u}"/>
  <rect y="${gy}" width="${W}" height="${H-gy}" id="g2"/><rect y="${gy+8}" width="${W}" height="${30*u}" fill="#56626c"/><path d="M0 ${gy+8+15*u}H${W}" stroke="#fff" stroke-width="3" stroke-dasharray="44 34"/>
- <g id="fly"><ellipse id="shd" rx="1" ry="1" fill="#13212e" opacity=".25"/>${['a380','ek','b747','b35n'].map(k=>`<g id="f-${k}">${plane(B[k])}</g>`).join('')}</g>
+ <g id="fly"><ellipse id="shd" rx="1" ry="1" fill="#13212e" opacity=".25"/>${['a380','ek','b747'].map(k=>`<g id="f-${k}">${plane(B[k])}</g>`).join('')}</g>
  <path d="M0 ${H}V${gy+H*.1}Q${W*.24} ${gy+H*.03} ${W*.5} ${gy+H*.105}T${W} ${gy+H*.15}V${H}Z" id="g3"/><path d="M0 ${H}V${gy+H*.14}Q${W*.24} ${gy+H*.08} ${W*.5} ${gy+H*.15}T${W} ${gy+H*.19}V${H}Z" id="g4"/>
  ${person(W*(W<700?.2:.17),gy+H*.015,fs,'#e2442b',1)}${person(W*(W<700?.42:.25),gy+H*.03,fs,'#ffd000')}
  <g transform="translate(${W*(W<700?.62:.33)} ${gy+H*.13}) scale(${fs})"><path d="M0 0H50L45 30H5Z" fill="#c98a4b"/><path d="M25 0H50L45 30H25Z" fill="#a86f38"/><path d="M8 0Q25-28 42 0" fill="none" stroke="#a86f38" stroke-width="4"/><rect x="60" y="-6" width="14" height="36" rx="4" fill="#1d4e89"/><rect x="61" y="-14" width="12" height="9" rx="2" fill="#dfe6ea"/></g>`}
@@ -276,7 +275,7 @@ function tick(){
  $('clock').textContent=String(Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0');
  if(last!==s.c){last=s.c;$('cap').textContent=s.c}
  // Licht nach Uhrzeit: Sonnenuntergang gegen 17:40, danach Nacht.
- const e=ez(cl((mm-900)/130)),n=ez(cl((mm-1045)/70)),tri=(a,b,c)=>n?col(b,c,n):col(a,b,e);
+ const e=ez(cl((mm-900)/130)),n=ez(cl((mm-1045)/40)),tri=(a,b,c)=>n?col(b,c,n):col(a,b,e);
  $('s0').setAttribute('stop-color',tri('#6fb6e6','#7f9fcd','#0a1524'));$('s1').setAttribute('stop-color',tri('#dceef6','#ffb573','#24405f'));
  for(const [i,c] of [['g1',['#b9ccd6','#a992a8','#16283b']],['g2',['#f1f5f7','#f7d9c6','#2f4a66']],['g3',['#dde8ee','#e3bfb8','#27405a']],['g4',['#cbdae3','#cba6aa','#1f3550']],['bl',['#5c7d92','#5b6a85','#12202f']]])$(i).setAttribute('fill',tri(...c));
  const wi=tri('#dff0f8','#ffe2a0','#ffd000');$('wl').setAttribute('stroke',wi);$('scene').querySelector('.wi').setAttribute('fill',wi);
@@ -284,7 +283,7 @@ function tick(){
  $('sun').setAttribute('cx',mix(W*.6,W*.93,cl((mm-720)/340)));$('sun').setAttribute('cy',mix(H*(W<700?.42:.16),g.gy+H*.03,Math.pow(cl((mm-720)/340),1.8)));
  $('sun').setAttribute('fill',col('#ffd000','#ff7a3c',e));$('cl').setAttribute('opacity',1-n*.85);
  $('cl').setAttribute('transform',`translate(${-p*W*.35} 0)`);
- for(const k of ['a380','ek','b747','b35n'])$('f-'+k).style.display=k===s.k?'':'none';
+ for(const k of ['a380','ek','b747'])$('f-'+k).style.display=k===s.k?'':'none';
  const sh=$('shd');sh.style.display=s.k?'':'none';
  if(s.k){const k=g.k,len=B[s.k].L*k,x=mix(-len*1.08,W+len*.1,q),floor=g.gy+14-3*k*.6;
   const h=s.land?ez(cl((.5-q)*2)):ez(cl((q-.5)*2)),yy=floor-h*H*.34,rot=s.land?(q<.5?-3.5*cl((.56-q)*8):0):-11*ez(cl((q-.44)*5));
